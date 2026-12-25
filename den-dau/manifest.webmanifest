@@ -1,0 +1,19 @@
+{
+  "name": "Đèn Dầu",
+  "short_name": "Đèn Dầu",
+  "description": "Đêm giỗ, căn nhà cổ bên sông, một ngọn đèn dầu trên đầu ngón tay.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060302",
+  "theme_color": "#060302",
+  "categories": ["games"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
