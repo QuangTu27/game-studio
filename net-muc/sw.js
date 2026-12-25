@@ -1,5 +1,5 @@
 // Chơi được khi mất mạng. Kho đệm mang tên riêng của trò này; các trò khác chung địa chỉ không bị đụng tới.
-const TEN = 'net-muc-', KHO = TEN + 'ce74b3db33';
+const TEN = 'net-muc-', KHO = TEN + 'd3cc723130';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
