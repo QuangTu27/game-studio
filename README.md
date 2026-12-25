@@ -1,6 +1,6 @@
 # Game Studio
 
-Tám game chơi ngay trên trình duyệt: **https://quangtu27.github.io/game-studio/**
+Bảy game chơi ngay trên trình duyệt: **https://quangtu27.github.io/game-studio/**
 
 ## Trên điện thoại
 
@@ -8,7 +8,6 @@ Cầm dọc, chơi bằng một ngón tay. Chơi được cả khi mất mạng 
 
 - [Tò He](https://quangtu27.github.io/game-studio/to-he/): thả và ghép tượng bột, từ viên bột nhỏ tới con rồng.
 - [Canh Ba](https://quangtu27.github.io/game-studio/canh-ba/): sinh tồn. Đi tuần qua năm canh của một đêm, tới khi gà gáy.
-- [Múa Lân](https://quangtu27.github.io/game-studio/mua-lan/): nhịp điệu. Gõ đúng tiếng trống để lân nhảy cột.
 - [Đèn Dầu](https://quangtu27.github.io/game-studio/den-dau/): bí ẩn nhà cổ. Ngón tay là ngọn đèn soi từng góc nhà.
 - [Nét Mực](https://quangtu27.github.io/game-studio/net-muc/): giải đố vẽ. Nét mực thành cầu, thành dốc cho giọt mực đi qua.
 
