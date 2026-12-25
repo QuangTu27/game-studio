@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Studio: ba game chơi trên trình duyệt</title>
+<meta name="description" content="Tàn Lửa, Bóng Sáng và Đảo Trời. Mở là chơi, không phải cài gì.">
+<meta property="og:title" content="Ba game chơi ngay trên trình duyệt">
+<meta property="og:description" content="Tàn Lửa, Bóng Sáng và Đảo Trời. Mở là chơi, không phải cài gì.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quangtu27.github.io/game-studio/">
+<meta property="og:image" content="https://quangtu27.github.io/game-studio/anh/chia-se.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23251a2e'/%3E%3Cpath d='M16 4c5 6 8 9 8 14a8 8 0 0 1-16 0c0-3 2-5 4-8 1 2 2 3 3 3 1-3 0-6 1-9z' fill='%23ffb04f'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="anh/tan-lua.webp">
+<link rel="preload" as="image" href="anh/bong-sang.webp">
+<link rel="preload" as="image" href="anh/dao-troi.webp">
+<style>
+/* Each game's name is set in the typeface that game uses. */
+@font-face { font-family: Grenze; font-weight: 600; font-display: swap; src: url(chu/grenze-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Grenze; font-weight: 600; font-display: swap; src: url(chu/grenze-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
+@font-face { font-family: Charm; font-weight: 700; font-display: swap; src: url(chu/charm-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Charm; font-weight: 700; font-display: swap; src: url(chu/charm-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
+@font-face { font-family: Phudu; font-weight: 300 900; font-display: swap; src: url(chu/phudu-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Phudu; font-weight: 300 900; font-display: swap; src: url(chu/phudu-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url(chu/alegreya-latin-500.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url(chu/alegreya-vietnamese-500.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(chu/alegreya-latin-700.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(chu/alegreya-vietnamese-700.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
+
+/* --glow is how far this scene's own light reaches. */
+@property --glow { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+:root { --paper: #eec583; --ink: #2b1720; --text: #fff0d4; --night: 13 11 30; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; min-height: 100svh; background: rgb(var(--night)); color: var(--text); font: 500 1.125rem/1.45 "Alegreya Sans", "Segoe UI", sans-serif; }
+
+.scenes { flex: 1; display: flex; min-height: 34rem; }
+.scene { --rest: 30vmax; --full: 150vmax; --glow: var(--rest); position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: flex-end; overflow: hidden; color: inherit; text-decoration: none; transition: flex-grow .7s cubic-bezier(.2, .7, .2, 1), --glow .9s cubic-bezier(.2, .7, .2, 1); animation: light 1.5s cubic-bezier(.2, .7, .2, 1) backwards; }
+.scene:nth-child(2) { animation-delay: .35s; }
+.scene:nth-child(3) { animation-delay: .7s; }
+@keyframes light { from { --glow: 0px; } }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); }
+.scene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at var(--light), transparent calc(var(--glow) * .3), rgb(var(--night) / .84) var(--glow)); }
+.scene::after { content: ""; position: absolute; inset: 38% 0 0; z-index: 1; background: linear-gradient(transparent, rgb(var(--night) / .82) 62%, rgb(var(--night) / .94)); }
+
+.tan-lua { --at: 54% 50%; --light: 53% 44%; --name: Grenze, serif; --lamp: #ffb25a; }
+.bong-sang { --rest: 44vmax; --at: 47% 50%; --light: 56% 44%; --name: Charm, serif; --lamp: #ffdc8c; }
+.dao-troi { --at: 50% 30%; --light: 52% 40%; --name: Phudu, sans-serif; --lamp: #ffa48a; }
+
+.words { position: relative; z-index: 2; width: min(27rem, 100%); padding: 0 clamp(1.25rem, 2.4vw, 2.75rem) clamp(1.5rem, 3.4vh, 2.5rem); }
+.words h2 { font: 600 clamp(3.25rem, 5.6vw, 6.25rem)/1.06 var(--name); color: var(--lamp); white-space: nowrap; }
+.bong-sang h2 { font-weight: 700; font-size: clamp(2.9rem, 4.9vw, 5.4rem); line-height: 1.24; }
+.dao-troi h2 { font-weight: 700; font-size: clamp(2.7rem, 4.6vw, 5.1rem); line-height: 1.16; }
+.words p { margin-top: .5rem; text-wrap: pretty; }
+.words .kind { font-weight: 700; }
+.play { display: inline-block; margin-top: 1.1rem; padding: .5rem 1.5rem .55rem; background: var(--lamp); color: var(--ink); font-weight: 700; font-size: 1.25rem; border-radius: 3px; }
+
+.scene:focus-visible { outline: 4px solid var(--lamp); outline-offset: -8px; }
+@media (hover: hover) and (min-width: 56rem) {
+  .scene:hover { flex-grow: 1.35; --glow: var(--full); }
+}
+.scene:focus-visible { --glow: var(--full); }
+
+footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 2.5rem; padding: .8rem clamp(1.25rem, 2.4vw, 2.75rem) .9rem; background: var(--paper); color: var(--ink); }
+footer h1 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+footer p { max-width: 62rem; font-size: 1.0625rem; }
+footer a { color: inherit; text-underline-offset: .18em; }
+footer a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 55.99rem) {
+  .scenes { flex-direction: column; min-height: 0; }
+  .scene { --rest: 90vmax; flex: none; min-height: 27rem; height: 68svh; }
+  .tan-lua { --light: 53% 36%; } .bong-sang { --light: 50% 36%; } .dao-troi { --at: 50% 34%; --light: 52% 34%; }
+}
+@media (prefers-reduced-motion: reduce) { .scene { transition: none; animation: none; } }
+</style>
+</head>
+<body>
+<main class="scenes">
+  <a class="scene tan-lua" href="tan-lua/">
+    <img src="anh/tan-lua.webp" alt="" width="1600" height="900">
+    <div class="words">
+      <h2>Tàn Lửa</h2>
+      <p class="kind">Hành động roguelite, mỗi lượt 20–30 phút</p>
+      <p>Lửa vừa là máu, vừa là ánh sáng. Tung kỹ năng là đốt chính mình, và căn phòng tối lại.</p>
+      <span class="play">Chơi</span>
+    </div>
+  </a>
+  <a class="scene bong-sang" href="bong-sang/">
+    <img src="anh/bong-sang.webp" alt="" width="1920" height="1080">
+    <div class="words">
+      <h2>Bóng Sáng</h2>
+      <p class="kind">Giải đố đi cảnh, 25 màn</p>
+      <p>Dời ngọn đèn, và bóng đổ thành cây cầu, bức tường hay bậc thang để bước lên.</p>
+      <span class="play">Chơi</span>
+    </div>
+  </a>
+  <a class="scene dao-troi" href="dao-troi/">
+    <img src="anh/dao-troi.webp" alt="" width="1080" height="1350">
+    <div class="words">
+      <h2>Đảo Trời</h2>
+      <p class="kind">Thủ thành, 10 màn và chế độ Vô Tận</p>
+      <p>Nâng, hạ từng ô đất trên đảo bay để bẻ đường đi của bầy tò he.</p>
+      <span class="play">Chơi</span>
+    </div>
+  </a>
+</main>
+<footer>
+  <h1>Ba game, mở là chơi</h1>
+  <p>Cần bàn phím và chuột, hoặc tay cầm. Nhớ tắt bộ gõ tiếng Việt khi chơi. Tiến trình lưu trong trình duyệt này. <a href="GIAY-PHEP-BEN-THU-BA.txt">Giấy phép nguồn mở</a></p>
+</footer>
+</body>
+</html>
