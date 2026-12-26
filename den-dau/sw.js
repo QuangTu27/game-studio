@@ -1,5 +1,5 @@
 // Đèn Dầu: chơi được khi mất mạng. Trang luôn hỏi mạng trước để bản mới tới được người chơi.
-const KHO = 'den-dau-9168940fe3';
+const KHO = 'den-dau-044fb9f605';
 const TRANG = './index.html';
 const TEP = [TRANG, './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 

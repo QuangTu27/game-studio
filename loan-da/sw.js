@@ -1,5 +1,5 @@
 // Loạn Đả: chơi được khi mất mạng. Chỉ đụng tới kho của chính mình (tên bắt đầu bằng loan-da).
-const VER = '002a011c4c', CACHE = 'loan-da-' + VER;
+const VER = '58766633bc', CACHE = 'loan-da-' + VER;
 const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-180.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => fetch(new Request(f, { cache: 'reload' })).then((r) => (r.ok ? c.put(f, r) : undefined))))).then(() => self.skipWaiting()));
