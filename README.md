@@ -9,7 +9,7 @@ Chơi ngay trên trình duyệt: **https://quangtu27.github.io/game-studio/**
 - [Tàn Lửa](https://quangtu27.github.io/game-studio/tan-lua/): hành động roguelite. Lửa vừa là máu, vừa là ánh sáng. Tung kỹ năng là đốt chính mình. Cầm ngang.
 - [Mèo Lỏng](https://quangtu27.github.io/game-studio/meo-long/): vật lý vui nhộn, 60 màn. Con mèo mềm như thạch, chui đâu cũng lọt.
 - [Gióng](https://quangtu27.github.io/game-studio/giong/): ăn để lớn. Từ cậu bé chưa đầy một mét, ăn no rồi vươn vai đánh giặc. Cầm ngang.
-- [Loạn Đả](https://quangtu27.github.io/game-studio/loan-da/): combat pixel. Một mình giữa bầy quái, đánh cho chúng bay khắp màn hình. Cầm ngang.
+- [Loạn Đả](https://quangtu27.github.io/game-studio/loan-da/): combat pixel. Chạm để chém, vuốt để hất, đập và lao. Tự nối thành chiêu của bạn. Cầm ngang.
 - [Đèn Dầu](https://quangtu27.github.io/game-studio/den-dau/): bí ẩn nhà cổ, 6 chương. Ngón tay là ngọn đèn, soi từng góc nhà.
 - [Nét Mực](https://quangtu27.github.io/game-studio/net-muc/): giải đố vẽ, 46 màn. Vẽ một nét, nét ấy thành cầu, thành dốc cho giọt mực đi qua.
 - [Bóng Sáng](https://quangtu27.github.io/game-studio/bong-sang/): giải đố đi cảnh, 25 màn. Dời ngọn đèn, bóng đổ thành đường đi. Cần máy tính.
