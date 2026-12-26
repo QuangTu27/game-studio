@@ -1,5 +1,5 @@
 // Tò He, chơi được khi không có mạng.
-const CACHE = 'to-he-aba8a00ba58e';
+const CACHE = 'to-he-999b603fe8cc';
 const FILES = ['./index.html', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './manifest.webmanifest'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
