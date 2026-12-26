@@ -76,5 +76,23 @@
   "ten": "Nhát Chém",
   "cap_nhat": "2026-12-26",
   "anh": "nhat-chem.webp"
+ },
+ {
+  "slug": "thanh-pho",
+  "ten": "Thành Phố Bỏ Túi",
+  "cap_nhat": "2026-12-26",
+  "anh": "thanh-pho.webp"
+ },
+ {
+  "slug": "dao-sau",
+  "ten": "Đào Sâu",
+  "cap_nhat": "2026-12-26",
+  "anh": "dao-sau.webp"
+ },
+ {
+  "slug": "meo-long",
+  "ten": "Mèo Lỏng",
+  "cap_nhat": "2026-12-26",
+  "anh": "meo-long.webp"
  }
 ]

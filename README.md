@@ -4,6 +4,9 @@ Tám game chơi ngay trên trình duyệt: **https://quangtu27.github.io/game-st
 
 ## Mới, đang thử
 
+- [Mèo Lỏng](https://quangtu27.github.io/game-studio/meo-long/): vật lý vui nhộn, qua màn. Con mèo mềm như thạch, chui đâu cũng lọt.
+- [Đào Sâu](https://quangtu27.github.io/game-studio/dao-sau/): khoan, bán, nâng cấp. Lái máy khoan xuống lòng đất, càng sâu càng quý.
+- [Thành Phố Bỏ Túi](https://quangtu27.github.io/game-studio/thanh-pho/): xây thành phố, tính điểm. Đặt từng toà nhà, thành phố nhỏ lớn dần trên đảo.
 - [Nhát Chém](https://quangtu27.github.io/game-studio/nhat-chem/): chém đúng nhịp. Chờ địch hở rồi vuốt một nhát.
 
 ## Trên điện thoại
