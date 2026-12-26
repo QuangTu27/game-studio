@@ -1,5 +1,5 @@
 // Canh Ba: chơi được khi mất mạng. Chỉ đụng tới kho của chính mình (tên bắt đầu bằng canh-ba).
-const VER = 'a360bf2cfc', CACHE = 'canh-ba-' + VER;
+const VER = '22c224dcfc', CACHE = 'canh-ba-' + VER;
 const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-180.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => fetch(new Request(f, { cache: 'reload' })).then((r) => (r.ok ? c.put(f, r) : undefined))))).then(() => self.skipWaiting()));
@@ -10,7 +10,7 @@ self.addEventListener('activate', (e) => {
 /** Trang chính: hỏi mạng trước, quá 3 giây hoặc lỗi thì lấy bản đã cất. */
 async function page(req) {
   const cache = await caches.open(CACHE), kept = await cache.match('./');
-  const net = fetch(req).then((r) => { if (r.ok && !r.redirected) cache.put('./', r.clone()); return r; });
+  const net = fetch(req, { cache: 'no-cache' }).then((r) => { if (r.ok && !r.redirected) cache.put('./', r.clone()); return r; });
   if (!kept) return net;
   net.catch(() => {});
   return Promise.race([net.then((r) => (r.ok ? r : kept)).catch(() => kept), new Promise((ok) => setTimeout(() => ok(kept), 3000))]);

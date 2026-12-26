@@ -4,10 +4,11 @@ Bảy game chơi ngay trên trình duyệt: **https://quangtu27.github.io/game-s
 
 ## Trên điện thoại
 
-Cầm dọc, chơi bằng một ngón tay. Chơi được cả khi mất mạng sau lần mở đầu.
+Tàn Lửa cầm ngang, bốn game còn lại cầm dọc. Chơi được cả khi mất mạng sau lần mở đầu.
 
-- [Tò He](https://quangtu27.github.io/game-studio/to-he/): thả và ghép tượng bột, từ viên bột nhỏ tới con rồng.
-- [Canh Ba](https://quangtu27.github.io/game-studio/canh-ba/): sinh tồn. Đi tuần qua năm canh của một đêm, tới khi gà gáy.
+- [Tàn Lửa](https://quangtu27.github.io/game-studio/tan-lua/): hành động roguelite, cầm ngang. Lửa vừa là máu, vừa là ánh sáng. Chơi được cả trên máy tính.
+- [Tò He](https://quangtu27.github.io/game-studio/to-he/): thả và ghép tượng bột qua bốn phiên chợ, từ viên bột nhỏ tới con rồng.
+- [Canh Ba](https://quangtu27.github.io/game-studio/canh-ba/): sinh tồn. Đi tuần giữ làng qua bảy đêm, mỗi đêm tới khi gà gáy.
 - [Đèn Dầu](https://quangtu27.github.io/game-studio/den-dau/): bí ẩn nhà cổ. Ngón tay là ngọn đèn soi từng góc nhà.
 - [Nét Mực](https://quangtu27.github.io/game-studio/net-muc/): giải đố vẽ. Nét mực thành cầu, thành dốc cho giọt mực đi qua.
 
