@@ -2,7 +2,7 @@
 
 Chơi ngay trên trình duyệt: **https://quangtu27.github.io/game-studio/**
 
-- [Thành Phố Bỏ Túi](https://quangtu27.github.io/game-studio/thanh-pho/): xây thành phố, 6 đảo. Đặt từng toà nhà, thành phố nhỏ lớn dần trên đảo.
+- [Thành Phố Bỏ Túi](https://quangtu27.github.io/game-studio/thanh-pho/): xây thành phố, 6 đảo. Đặt từng toà nhà, thành phố nhỏ lớn dần trên đảo.
 - [Đào Sâu](https://quangtu27.github.io/game-studio/dao-sau/): khoan và nâng cấp. Lái máy khoan xuống lòng đất, càng sâu càng quý.
 - [Tò He](https://quangtu27.github.io/game-studio/to-he/): thả và ghép. Hai con giống nhau chạm vào nhau thì nặn thành con lớn hơn.
 - [Canh Ba](https://quangtu27.github.io/game-studio/canh-ba/): sinh tồn, giữ làng 7 đêm. Đi tuần giữa bầy ma, giữ làng tới khi gà gáy.
