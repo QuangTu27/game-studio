@@ -53,6 +53,10 @@
 @font-face { font-family: "Paytone One"; font-weight: 400; font-display: swap; src: url(chu/paytone-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
 @font-face { font-family: "Rowdies"; font-weight: 700; font-display: swap; src: url(chu/rowdies-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
 @font-face { font-family: "Rowdies"; font-weight: 700; font-display: swap; src: url(chu/rowdies-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
+@font-face { font-family: "Sigmar One"; font-weight: 400; font-display: swap; src: url(chu/sigmar-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Sigmar One"; font-weight: 400; font-display: swap; src: url(chu/sigmar-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
+@font-face { font-family: "Bungee"; font-weight: 400; font-display: swap; src: url(chu/bungee-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Bungee"; font-weight: 400; font-display: swap; src: url(chu/bungee-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
 
 /* --glow is how far this scene's own light reaches. */
 @property --glow { syntax: "<length>"; inherits: true; initial-value: 0px; }
@@ -121,6 +125,11 @@ body { display: flex; flex-direction: column; background: rgb(var(--night)); col
 .dao-sau h3 { font-weight: 700; }
 .meo-long { --at: 50% 45%; --name: "Paytone One", sans-serif; --deep: #5a2a2e; --lamp: #ffe3b0; }
 .meo-long h3 { font-weight: 400; }
+.doi-vit { --at: 50% 45%; --name: "Sigmar One", sans-serif; --deep: #24506a; --lamp: #ffe04a; }
+.doi-vit h3 { font-weight: 400; }
+.poster.doi-vit h3 { white-space: normal; line-height: 1.08; margin-bottom: .2rem; }
+.loan-da { --at: 50% 100%; --name: "Bungee", sans-serif; --deep: #1b1236; --lamp: #ffb84a; }
+.loan-da h3 { font-weight: 400; }
 .no-than { --at: 50% 38%; --name: "Piazzolla", serif; --deep: #05211b; --lamp: #f2d27a; }
 .no-than h3 { font-weight: 900; }
 .giong { --at: 50% 40%; --name: "Grandstander", serif; --deep: #1c3310; --lamp: #ffd84a; }
@@ -165,7 +174,7 @@ footer a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   .poster { aspect-ratio: 4 / 5; }
   .drafts .poster:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2; }
   .trial { order: -1; }
-  .poster.meo-long h3, .poster.thanh-pho h3 { font-size: clamp(1.6rem, 7.8vw, 3rem); }
+  .poster.meo-long h3, .poster.thanh-pho h3, .poster.doi-vit h3 { font-size: clamp(1.6rem, 7.8vw, 3rem); }
   .trial .posters { grid-template-columns: 1fr 1fr; grid-auto-flow: row; grid-auto-columns: auto; }
   .trial .poster { aspect-ratio: 4 / 5; height: auto; }
   .trial .poster:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 6 / 5; }
@@ -221,9 +230,25 @@ footer a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 <section class="group trial" aria-labelledby="dang-thu">
 <header class="strip">
   <h2 id="dang-thu">Mới, đang thử</h2>
-  <p>Chơi trên điện thoại, cầm dọc.</p>
+  <p>Chơi trên điện thoại. Loạn Đả cầm ngang, các game còn lại cầm dọc.</p>
 </header>
 <div class="posters">
+  <a class="poster loan-da" href="loan-da/">
+    <img src="anh/loan-da.webp" srcset="anh/loan-da-nho.webp 540w, anh/loan-da.webp 1080w" sizes="(max-width: 55.99rem) 100vw, 50vw" alt="" width="1080" height="1350">
+    <div>
+      <h3>Loạn Đả</h3>
+      <p class="kind">Combat pixel, cầm ngang</p>
+      <p>Một mình giữa bầy quái, đánh cho chúng bay khắp màn hình.</p>
+    </div>
+  </a>
+  <a class="poster doi-vit" href="doi-vit/">
+    <img src="anh/doi-vit.webp" srcset="anh/doi-vit-nho.webp 540w, anh/doi-vit.webp 1080w" sizes="(max-width: 55.99rem) 100vw, 50vw" alt="" width="1080" height="1350">
+    <div>
+      <h3>Đội Quân Vịt</h3>
+      <p class="kind">Vui nhộn, qua màn</p>
+      <p>Dắt một con vịt qua cổng nhân, thành trăm con lao vào trùm.</p>
+    </div>
+  </a>
   <a class="poster thanh-pho" href="thanh-pho/">
     <img src="anh/thanh-pho.webp" srcset="anh/thanh-pho-nho.webp 540w, anh/thanh-pho.webp 1080w" sizes="(max-width: 55.99rem) 100vw, 50vw" alt="" width="1080" height="1350">
     <div>

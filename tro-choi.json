@@ -94,5 +94,17 @@
   "ten": "Mèo Lỏng",
   "cap_nhat": "2026-12-26",
   "anh": "meo-long.webp"
+ },
+ {
+  "slug": "loan-da",
+  "ten": "Loạn Đả",
+  "cap_nhat": "2026-12-26",
+  "anh": "loan-da.webp"
+ },
+ {
+  "slug": "doi-vit",
+  "ten": "Đội Quân Vịt",
+  "cap_nhat": "2026-12-26",
+  "anh": "doi-vit.webp"
  }
 ]

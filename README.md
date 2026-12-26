@@ -4,6 +4,8 @@ Tám game chơi ngay trên trình duyệt: **https://quangtu27.github.io/game-st
 
 ## Mới, đang thử
 
+- [Loạn Đả](https://quangtu27.github.io/game-studio/loan-da/): combat pixel, cầm ngang. Một mình giữa bầy quái, đánh cho chúng bay khắp màn hình.
+- [Đội Quân Vịt](https://quangtu27.github.io/game-studio/doi-vit/): vui nhộn, qua màn. Dắt một con vịt qua cổng nhân, thành trăm con lao vào trùm.
 - [Mèo Lỏng](https://quangtu27.github.io/game-studio/meo-long/): vật lý vui nhộn, qua màn. Con mèo mềm như thạch, chui đâu cũng lọt.
 - [Đào Sâu](https://quangtu27.github.io/game-studio/dao-sau/): khoan, bán, nâng cấp. Lái máy khoan xuống lòng đất, càng sâu càng quý.
 - [Thành Phố Bỏ Túi](https://quangtu27.github.io/game-studio/thanh-pho/): xây thành phố, tính điểm. Đặt từng toà nhà, thành phố nhỏ lớn dần trên đảo.
@@ -39,4 +41,4 @@ Có thể chơi thử.
 
 Không phải cài gì. Tiến trình lưu trong trình duyệt của bạn.
 
-Các game dùng PixiJS, three.js, planck và những bộ chữ nguồn mở; giấy phép ở [GIAY-PHEP-BEN-THU-BA.txt](GIAY-PHEP-BEN-THU-BA.txt).
+Các game dùng PixiJS, three.js, planck, pixelfx và những bộ chữ nguồn mở; giấy phép ở [GIAY-PHEP-BEN-THU-BA.txt](GIAY-PHEP-BEN-THU-BA.txt).
