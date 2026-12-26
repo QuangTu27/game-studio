@@ -2,22 +2,20 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Game Studio: tám game chơi trên trình duyệt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game Studio: chơi ngay trên trình duyệt</title>
 <script src="dem.js" async></script>
-<meta name="description" content="Sáu game chơi được trên điện thoại, ba game trên máy tính. Mở là chơi, không phải cài gì.">
-<meta property="og:title" content="Tám game chơi ngay trên trình duyệt">
-<meta property="og:description" content="Sáu game chơi được trên điện thoại, ba game trên máy tính. Mở là chơi, không phải cài gì.">
+<meta name="theme-color" content="#eec583">
+<meta name="description" content="12 game chơi trên điện thoại và máy tính. Mở là chơi, không phải cài gì.">
+<meta property="og:title" content="12 game chơi ngay trên trình duyệt">
+<meta property="og:description" content="Chơi trên điện thoại và máy tính. Mở là chơi, không phải cài gì.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://quangtu27.github.io/game-studio/">
 <meta property="og:image" content="https://quangtu27.github.io/game-studio/anh/chia-se.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23251a2e'/%3E%3Cpath d='M16 4c5 6 8 9 8 14a8 8 0 0 1-16 0c0-3 2-5 4-8 1 2 2 3 3 3 1-3 0-6 1-9z' fill='%23ffb04f'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="anh/tan-lua.webp" media="(min-width: 56rem)">
-<link rel="preload" as="image" href="anh/bong-sang.webp" media="(min-width: 56rem)">
-<link rel="preload" as="image" href="anh/dao-troi.webp" media="(min-width: 56rem)">
 <style>
-/* Each game's name is set in the typeface that game uses. */
+/* Trang này do .pm/trang/trang.py dựng ra từ game.json. Mỗi tên game dùng đúng bộ chữ của game đó. */
 @font-face { font-family: Grenze; font-weight: 600; font-display: swap; src: url(chu/grenze-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
 @font-face { font-family: Grenze; font-weight: 600; font-display: swap; src: url(chu/grenze-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
 @font-face { font-family: Charm; font-weight: 700; font-display: swap; src: url(chu/charm-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
@@ -28,7 +26,6 @@
 @font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url(chu/alegreya-vietnamese-500.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
 @font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(chu/alegreya-latin-700.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
 @font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(chu/alegreya-vietnamese-700.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
-
 @font-face { font-family: "Coiny"; font-display: swap; src: url(chu/coiny-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
 @font-face { font-family: "Coiny"; font-display: swap; src: url(chu/coiny-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
 @font-face { font-family: "Philosopher"; font-display: swap; src: url(chu/philosopher-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
@@ -57,333 +54,201 @@
 @font-face { font-family: "Sigmar One"; font-weight: 400; font-display: swap; src: url(chu/sigmar-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: swap; src: url(chu/bungee-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: swap; src: url(chu/bungee-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
+.canh-ba { --at: 50% 52%; --name: "Protest Guerrilla", sans-serif; --deep: #120d1c; --lamp: #ffd35c; --w: 400; }
+.thanh-pho { --at: 50% 45%; --name: "Paytone One", sans-serif; --deep: #173a4a; --lamp: #ffe08a; --w: 400; }
+.dao-sau { --at: 50% 45%; --name: "Rowdies", sans-serif; --deep: #2a1a2e; --lamp: #ffc46b; --w: 700; }
+.to-he { --at: 50% 62%; --name: Coiny, sans-serif; --deep: #3d1c0a; --lamp: #ffd23f; --w: 400; }
+.tan-lua { --at: 50% 34%; --name: Grenze, serif; --lamp: #ffb25a; --deep: #0b0a1a; --w: 700; }
+.meo-long { --at: 50% 45%; --name: "Paytone One", sans-serif; --deep: #5a2a2e; --lamp: #ffe3b0; --w: 400; }
+.giong { --at: 50% 40%; --name: "Grandstander", serif; --deep: #1c3310; --lamp: #ffd84a; --w: 800; }
+.loan-da { --at: 50% 100%; --name: "Bungee", sans-serif; --deep: #1b1236; --lamp: #ffb84a; --w: 400; }
+.den-dau { --at: 50% 34%; --name: Philosopher, serif; --deep: #160803; --lamp: #ffc56b; --w: 700; }
+.net-muc { --at: 50% 48%; --name: "Gowun Batang", serif; --deep: #e9e0cc; --lamp: #17141a; --w: 700; }
+.bong-sang { --deep: #0c1a1c; --at: 47% 50%; --name: Charm, serif; --lamp: #ffdc8c; --w: 700; }
+.dao-troi { --deep: #2e1b3d; --at: 50% 30%; --name: Phudu, sans-serif; --lamp: #ffa48a; --w: 700; }
+.doi-vit { --at: 50% 45%; --name: "Sigmar One", sans-serif; --deep: #24506a; --lamp: #ffe04a; --w: 400; }
+.nhat-chem { --at: 50% 24%; --name: "Big Shoulders Display", sans-serif; --deep: #0a0d1c; --lamp: #7ffaf0; --w: 800; }
+.no-than { --at: 50% 38%; --name: "Piazzolla", serif; --deep: #05211b; --lamp: #f2d27a; --w: 900; }
+.chieu-tet { --at: 50% 60%; --name: "Sansita Swashed", serif; --deep: #541217; --lamp: #ffe3a3; --w: 700; }
+.co-nguoi { --at: 50% 48%; --name: "Yeseva One", serif; --deep: #190806; --lamp: #ffd074; --w: 400; }
+.quan-dem { --at: 50% 42%; --name: "Sriracha", serif; --deep: #12282f; --lamp: #ffdca6; --w: 400; }
 
-/* --glow is how far this scene's own light reaches. */
-@property --glow { syntax: "<length>"; inherits: true; initial-value: 0px; }
-
-:root { --paper: #eec583; --ink: #2b1720; --text: #fff0d4; --night: 13 11 30; }
+:root { --giay: #eec583; --muc: #2b1720; --nen: #d9a964; --le: clamp(.75rem, 2.4vw, 2.5rem); --khe: clamp(.5rem, 1vw, 1rem); }
 * { box-sizing: border-box; margin: 0; }
-body { display: flex; flex-direction: column; background: rgb(var(--night)); color: var(--text); font: 500 1.125rem/1.45 "Alegreya Sans", "Segoe UI", sans-serif; }
+body { background: var(--giay); color: var(--muc); font: 500 1.125rem/1.4 "Alegreya Sans", "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
+main, header, footer { padding-inline: max(var(--le), env(safe-area-inset-left)) max(var(--le), env(safe-area-inset-right)); max-width: 104rem; margin-inline: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--muc); outline-offset: 3px; }
 
-/* One paper strip above each group says which device it is for. */
-.strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 2rem; padding: .8rem clamp(1.25rem, 2.4vw, 2.75rem) .9rem; background: var(--paper); color: var(--ink); }
-.strip h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
-.strip p { font-size: 1.0625rem; }
+/* Đầu trang: một game to để chơi tiếp, cạnh mã QR khi mở trên máy tính. */
+.dau { display: grid; gap: var(--khe); padding-top: max(.75rem, env(safe-area-inset-top)); }
+.to { position: relative; display: grid; grid-template-columns: 44% 1fr; min-height: 11.5rem; border-radius: 1rem; overflow: hidden; background: var(--deep); color: var(--sang, #fff); text-decoration: none; }
+.to img { position: absolute; inset: 0 auto 0 0; width: 52%; height: 100%; object-fit: cover; object-position: var(--at); -webkit-mask: linear-gradient(90deg, #000 62%, transparent); mask: linear-gradient(90deg, #000 62%, transparent); }
+.to div { grid-column: 2; position: relative; align-self: center; padding: 1rem 1rem 1rem .75rem; }
+.to h2 { font: var(--w, 400) clamp(1.75rem, 8vw, 2.5rem)/1.12 var(--name); color: var(--lamp); text-wrap: balance; }
+.to p { margin-top: .2rem; font-size: 1.0625rem; line-height: 1.3; }
+.to .mo { display: none; }
+.nut { display: inline-block; margin-top: .7rem; padding: .5rem 1.25rem .55rem; border-radius: 2rem; background: var(--lamp); color: var(--deep); font-weight: 700; }
+.qr { display: none; }
 
-.group { display: flex; flex-direction: column; }
-.computer { height: 100svh; min-height: 40rem; }
-.scenes { flex: 1; display: flex; min-height: 0; }
-.scene { --rest: 30vmax; --full: 150vmax; --glow: var(--rest); position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: flex-end; overflow: hidden; color: inherit; text-decoration: none; transition: flex-grow .7s cubic-bezier(.2, .7, .2, 1), --glow .9s cubic-bezier(.2, .7, .2, 1); animation: light 1.5s cubic-bezier(.2, .7, .2, 1) backwards; }
-.scene:nth-child(2) { animation-delay: .35s; }
-.scene:nth-child(3) { animation-delay: .7s; }
-@keyframes light { from { --glow: 0px; } }
-.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); }
-.scene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at var(--light), transparent calc(var(--glow) * .3), rgb(var(--night) / .84) var(--glow)); }
-.scene::after { content: ""; position: absolute; inset: 38% 0 0; z-index: 1; background: linear-gradient(transparent, rgb(var(--night) / .82) 62%, rgb(var(--night) / .94)); }
+/* Hàng lọc bám trên đầu khi cuộn. */
+.loc { position: sticky; top: 0; z-index: 5; display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--le) * -1); padding: .7rem var(--le); background: var(--giay); }
+.loc::-webkit-scrollbar { display: none; }
+.loc button { flex: none; min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 2rem; background: var(--nen); color: inherit; font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.loc button[aria-pressed=true] { background: var(--muc); color: var(--giay); }
 
-.tan-lua { --at: 54% 50%; --light: 53% 44%; --name: Grenze, serif; --lamp: #ffb25a; }
-.bong-sang { --rest: 44vmax; --at: 47% 50%; --light: 56% 44%; --name: Charm, serif; --lamp: #ffdc8c; }
-.dao-troi { --at: 50% 30%; --light: 52% 40%; --name: Phudu, sans-serif; --lamp: #ffa48a; }
+/* Mọi game cùng một cỡ ô. */
+.luoi { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--khe); }
+.o { position: relative; display: flex; align-items: flex-end; aspect-ratio: 4 / 5; border-radius: .8rem; overflow: hidden; background: var(--deep); color: var(--sang, #fff); text-decoration: none; }
+.o[hidden] { display: none; }
+.o img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at); transition: scale .35s cubic-bezier(.2, .7, .2, 1); }
+.o::after { content: ""; position: absolute; inset: 42% 0 0; background: linear-gradient(transparent, rgb(from var(--deep) r g b / .86) 55%, var(--deep)); }
+.o:active img { scale: 1.04; }
+.chu { position: relative; z-index: 1; width: 100%; padding: 0 .8rem .75rem; }
+.chu strong { display: block; font: var(--w, 400) clamp(1.45rem, 6.6vw, 1.9rem)/1.12 var(--name); color: var(--lamp); text-wrap: balance; }
+.chu small { display: block; margin-top: .15rem; font-size: 1rem; line-height: 1.25; }
+.co { position: absolute; z-index: 1; top: .55rem; left: .55rem; display: flex; flex-wrap: wrap; gap: .3rem; }
+.co i { padding: .12rem .55rem .18rem; border-radius: 1rem; background: rgb(20 12 18 / .78); color: #fff; font-size: .9375rem; font-style: normal; font-weight: 700; }
+.net-muc { --sang: #17141a; }
 
-.words { position: relative; z-index: 2; width: min(27rem, 100%); padding: 0 clamp(1.25rem, 2.4vw, 2.75rem) clamp(1.5rem, 3.4vh, 2.5rem); }
-.words h3 { font: 600 clamp(3.25rem, 5.6vw, 6.25rem)/1.06 var(--name); color: var(--lamp); white-space: nowrap; }
-.bong-sang h3 { font-weight: 700; font-size: clamp(2.9rem, 4.9vw, 5.4rem); line-height: 1.24; }
-.dao-troi h3 { font-weight: 700; font-size: clamp(2.7rem, 4.6vw, 5.1rem); line-height: 1.16; }
-.words p { margin-top: .5rem; text-wrap: pretty; }
-.words .kind { font-weight: 700; }
-.play { display: inline-block; margin-top: 1.1rem; padding: .5rem 1.5rem .55rem; background: var(--lamp); color: var(--ink); font-weight: 700; font-size: 1.25rem; border-radius: 3px; }
+.nhap { margin-top: 1.5rem; border-top: 2px solid var(--nen); }
+.nhap summary { display: flex; align-items: center; min-height: 3.25rem; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.nhap summary::marker { content: ""; } .nhap summary::-webkit-details-marker { display: none; }
+.nhap summary::after { content: ""; width: .6rem; height: .6rem; margin: -.3rem .4rem 0 auto; border: solid; border-width: 0 3px 3px 0; rotate: 45deg; }
+.nhap[open] summary::after { margin-top: .3rem; rotate: 225deg; }
+.nhap .luoi { grid-template-columns: repeat(3, 1fr); padding-bottom: .5rem; }
+.nhap .o { aspect-ratio: 1; } .nhap .chu { padding: 0 .55rem .5rem; } .nhap .chu strong { font-size: clamp(1.05rem, 4.6vw, 1.5rem); }
 
-.scene:focus-visible { outline: 4px solid var(--lamp); outline-offset: -8px; }
-@media (hover: hover) and (min-width: 56rem) {
-  .scene:hover { flex-grow: 1.35; --glow: var(--full); }
+footer { padding-block: 1.25rem max(1.5rem, env(safe-area-inset-bottom)); font-size: 1.0625rem; }
+
+@media (min-width: 40rem) {
+  .luoi { grid-template-columns: repeat(4, 1fr); } .nhap .luoi { grid-template-columns: repeat(6, 1fr); }
+  .chu strong { font-size: clamp(1.5rem, 2.3vw, 2.2rem); } .nhap .chu strong { font-size: clamp(1rem, 1.6vw, 1.5rem); }
+  .to { min-height: 15rem; } .to .mo { display: block; max-width: 30rem; }
 }
-.scene:focus-visible { --glow: var(--full); }
-
-/* Phone games: portrait posters, as tall as the picture itself. */
-.posters { display: grid; grid-template-columns: repeat(4, 1fr); }
-.poster { position: relative; aspect-ratio: 1; display: flex; align-items: flex-end; overflow: hidden; color: #fff; text-decoration: none; background: var(--deep); }
-.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); }
-.poster::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(from var(--deep) r g b / .86) 58%, var(--deep)); }
-.poster div { max-width: 100%; position: relative; z-index: 1; padding: 0 clamp(.9rem, 1.7vw, 1.75rem) clamp(.9rem, 1.7vw, 1.6rem); }
-.poster h3 { font: 400 clamp(2.1rem, 2.75vw, 3.3rem)/1.2 var(--name); color: var(--lamp); white-space: nowrap; }
-.poster p { line-height: 1.35; text-wrap: pretty; }
-.poster .kind { font-weight: 700; }
-.poster:focus-visible { outline: 4px solid var(--lamp); outline-offset: -8px; }
-.poster.tan-lua { --at: 50% 34%; --deep: #0b0a1a; }
-.poster.tan-lua h3 { font-weight: 700; }
-.to-he { --at: 50% 62%; --name: Coiny, sans-serif; --deep: #3d1c0a; --lamp: #ffd23f; }
-.canh-ba { --at: 50% 36%; --name: "Protest Guerrilla", sans-serif; --deep: #120d1c; --lamp: #ffd35c; }
-.den-dau { --at: 50% 34%; --name: Philosopher, serif; --deep: #160803; --lamp: #ffc56b; }
-.net-muc { --at: 50% 48%; --name: "Gowun Batang", serif; --deep: #e9e0cc; --lamp: #17141a; color: #17141a; }
-.den-dau h3, .net-muc h3 { font-weight: 700; }
-.nhat-chem { --at: 50% 24%; --name: "Big Shoulders Display", sans-serif; --deep: #0a0d1c; --lamp: #7ffaf0; }
-.nhat-chem h3 { font-weight: 800; }
-.thanh-pho { --at: 50% 45%; --name: "Paytone One", sans-serif; --deep: #173a4a; --lamp: #ffe08a; }
-.thanh-pho h3 { font-weight: 400; }
-.poster.thanh-pho h3 { white-space: normal; line-height: 1.08; margin-bottom: .2rem; }
-.dao-sau { --at: 50% 45%; --name: "Rowdies", sans-serif; --deep: #2a1a2e; --lamp: #ffc46b; }
-.dao-sau h3 { font-weight: 700; }
-.meo-long { --at: 50% 45%; --name: "Paytone One", sans-serif; --deep: #5a2a2e; --lamp: #ffe3b0; }
-.meo-long h3 { font-weight: 400; }
-.doi-vit { --at: 50% 45%; --name: "Sigmar One", sans-serif; --deep: #24506a; --lamp: #ffe04a; }
-.doi-vit h3 { font-weight: 400; }
-.poster.doi-vit h3 { white-space: normal; line-height: 1.08; margin-bottom: .2rem; }
-.loan-da { --at: 50% 100%; --name: "Bungee", sans-serif; --deep: #1b1236; --lamp: #ffb84a; }
-.loan-da h3 { font-weight: 400; }
-.no-than { --at: 50% 38%; --name: "Piazzolla", serif; --deep: #05211b; --lamp: #f2d27a; }
-.no-than h3 { font-weight: 900; }
-.giong { --at: 50% 40%; --name: "Grandstander", serif; --deep: #1c3310; --lamp: #ffd84a; }
-.giong h3 { font-weight: 800; }
-.chieu-tet { --at: 50% 60%; --name: "Sansita Swashed", serif; --deep: #541217; --lamp: #ffe3a3; }
-.chieu-tet h3 { font-weight: 700; }
-.co-nguoi { --at: 50% 48%; --name: "Yeseva One", serif; --deep: #190806; --lamp: #ffd074; }
-.co-nguoi h3 { font-weight: 400; }
-.quan-dem { --at: 50% 42%; --name: "Sriracha", serif; --deep: #12282f; --lamp: #ffdca6; }
-.quan-dem h3 { font-weight: 400; }
-
-.scan { grid-row: span 2; display: grid; align-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; background: var(--paper); color: var(--ink); text-align: center; }
-.scan svg { width: min(15rem, 82%); }
-.scan p { max-width: 17rem; font-weight: 700; font-size: 1.25rem; line-height: 1.35; text-wrap: balance; }
-
-footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 2.5rem; padding: .8rem clamp(1.25rem, 2.4vw, 2.75rem) .9rem; background: var(--paper); color: var(--ink); }
-footer h1 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
-footer p { max-width: 62rem; font-size: 1.0625rem; }
-footer a { color: inherit; text-underline-offset: .18em; }
-footer a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-
-/* Drafts sit last and stay smaller than the finished games. */
-.drafts .posters { grid-template-columns: repeat(6, 1fr); }
-.drafts .poster { aspect-ratio: 1; }
-.drafts .poster::after { inset: 22% 0 0; }
-.drafts .poster h3 { font-size: clamp(1.7rem, 2.1vw, 2.5rem); }
-.drafts .poster p:not(.kind) { display: none; }
-
-/* New games still being tried: one low row on a computer, first of all on a phone. */
-.trial .posters { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
-.trial .poster { aspect-ratio: auto; height: 25rem; }
-
-@media (max-width: 99.99rem) {
-  .posters { grid-template-columns: repeat(3, 1fr); }
-  .scan { grid-row: auto; grid-column: 1 / -1; }
+@media (min-width: 62rem) {
+  .dau { grid-template-columns: 1fr 15rem; padding-top: var(--le); }
+  .to { min-height: 19rem; } .to div { padding: 1.5rem 2.5rem; } .to h2 { font-size: clamp(3rem, 4.6vw, 4.75rem); } .to p { font-size: 1.25rem; } .to .kieu { font-weight: 700; } .nut { font-size: 1.25rem; margin-top: 1.1rem; }
+  .qr { display: grid; align-content: center; justify-items: center; gap: .8rem; border-radius: 1rem; background: #fff7e8; text-align: center; padding: 1rem; font-weight: 700; line-height: 1.25; } .qr svg { width: 11rem; height: auto; }
+  .luoi { grid-template-columns: repeat(6, 1fr); }
+  .chu strong { font-size: clamp(1.4rem, 1.75vw, 1.95rem); }
+  .o[data-may] { order: -1; }
 }
-@media (max-width: 55.99rem) {
-  .phone { order: -1; }
-  .computer { height: auto; min-height: 0; }
-  .scan { display: none; }
-  .posters, .drafts .posters { grid-template-columns: 1fr 1fr; }
-  .poster { aspect-ratio: 4 / 5; }
-  .drafts .poster:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2; }
-  .trial { order: -1; }
-  .poster.meo-long h3, .poster.thanh-pho h3, .poster.doi-vit h3 { font-size: clamp(1.6rem, 7.8vw, 3rem); }
-  .trial .posters { grid-template-columns: 1fr 1fr; grid-auto-flow: row; grid-auto-columns: auto; }
-  .trial .poster { aspect-ratio: 4 / 5; height: auto; }
-  .trial .poster:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 6 / 5; }
-  .poster p:not(.kind) { display: none; }
-  .poster h3 { font-size: clamp(1.9rem, 9.4vw, 3.4rem); }
-  .drafts .poster h3 { font-size: clamp(1.6rem, 7.6vw, 2.6rem); }
-  .poster div { padding: 0 .7rem 1.1rem 1.1rem; }
-  .scenes { flex-direction: column; min-height: 0; }
-  .scene.tan-lua { display: none; }
-  .scene { --rest: 90vmax; flex: none; min-height: 27rem; height: 68svh; }
-  .tan-lua { --light: 53% 36%; } .bong-sang { --light: 50% 36%; } .dao-troi { --at: 50% 34%; --light: 52% 34%; }
-}
-@media (prefers-reduced-motion: reduce) { .scene { transition: none; animation: none; } }
+@media (hover: hover) { .o:hover img { scale: 1.05; } .loc button:hover:not([aria-pressed=true]) { background: #cf9b52; } }
+@media (prefers-reduced-motion: reduce) { .o img { transition: none; } }
 </style>
 </head>
 <body>
-<main class="group">
-<section class="group computer" aria-labelledby="may-tinh">
-<header class="strip">
-  <h2 id="may-tinh">Trên máy tính</h2>
-  <p>Cần bàn phím và chuột, hoặc tay cầm. Nhớ tắt bộ gõ tiếng Việt khi chơi.</p>
+<header class="dau">
+  <a class="to canh-ba" id="to" href="canh-ba/">
+    <img src="anh/canh-ba.webp" alt="" width="1080" height="1350">
+    <div>
+      <h2>Canh Ba</h2>
+      <p class="kieu">Sinh tồn, giữ làng 7 đêm</p>
+      <p class="mo">Đi tuần giữa bầy ma, giữ làng tới khi gà gáy.</p>
+      <span class="nut">Chơi</span>
+    </div>
+  </a>
+  <div class="qr"><svg viewBox="0 0 37 37" role="img" aria-label="Mã QR mở trang này" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h37v37H0z"/><path fill="#1a0e14" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM21 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM27 14h1v1h-1zM30 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM32 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM4 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM15 22h1v1h-1zM19 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM32 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM27 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM20 31h1v1h-1zM23 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM32 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1z"/></svg><p>Quét để chơi trên điện thoại</p></div>
 </header>
-<div class="scenes">
-  <a class="scene tan-lua" href="tan-lua/">
-    <img src="anh/tan-lua.webp" alt="" width="1600" height="900">
-    <div class="words">
-      <h3>Tàn Lửa</h3>
-      <p class="kind">Hành động roguelite, mỗi lượt 20–30 phút</p>
-      <p>Lửa vừa là máu, vừa là ánh sáng. Tung kỹ năng là đốt chính mình, và căn phòng tối lại.</p>
-      <span class="play">Chơi</span>
-    </div>
+<main>
+<nav class="loc" aria-label="Lọc game"><button type="button" data-loc="" aria-pressed="true">Tất cả</button><button type="button" data-loc="danh" aria-pressed="false">Đánh nhau</button><button type="button" data-loc="xay" aria-pressed="false">Xây và ghép</button><button type="button" data-loc="do" aria-pressed="false">Giải đố</button><button type="button" data-loc="may" aria-pressed="false">Máy tính</button></nav>
+<div class="luoi" id="luoi">
+  <a class="o thanh-pho" href="thanh-pho/" data-nhom="xay">
+    <img src="anh/thanh-pho-nho.webp" srcset="anh/thanh-pho-nho.webp 540w, anh/thanh-pho.webp 1080w" sizes="(max-width: 40rem) 50vw, 20vw" alt="" width="540" height="675">
+    <span class="co"><i>Mới</i></span>
+    <span class="chu"><strong>Thành Phố Bỏ Túi</strong><small>Xây thành phố, 6 đảo</small></span>
   </a>
-  <a class="scene bong-sang" href="bong-sang/">
-    <img src="anh/bong-sang.webp" alt="" width="1920" height="1080">
-    <div class="words">
-      <h3>Bóng Sáng</h3>
-      <p class="kind">Giải đố đi cảnh, 25 màn</p>
-      <p>Dời ngọn đèn, và bóng đổ thành cây cầu, bức tường hay bậc thang để bước lên.</p>
-      <span class="play">Chơi</span>
-    </div>
+  <a class="o dao-sau" href="dao-sau/" data-nhom="xay">
+    <img src="anh/dao-sau-nho.webp" srcset="anh/dao-sau-nho.webp 540w, anh/dao-sau.webp 1080w" sizes="(max-width: 40rem) 50vw, 20vw" alt="" width="540" height="675">
+    <span class="co"><i>Mới</i></span>
+    <span class="chu"><strong>Đào Sâu</strong><small>Khoan và nâng cấp</small></span>
   </a>
-  <a class="scene dao-troi" href="dao-troi/">
-    <img src="anh/dao-troi.webp" alt="" width="1080" height="1350">
-    <div class="words">
-      <h3>Đảo Trời</h3>
-      <p class="kind">Thủ thành, 10 màn và chế độ Vô Tận</p>
-      <p>Nâng, hạ từng ô đất trên đảo bay để bẻ đường đi của bầy tò he.</p>
-      <span class="play">Chơi</span>
-    </div>
+  <a class="o to-he" href="to-he/" data-nhom="xay">
+    <img src="anh/to-he-nho.webp" srcset="anh/to-he-nho.webp 540w, anh/to-he.webp 1080w" sizes="(max-width: 40rem) 50vw, 20vw" alt="" width="540" height="675">
+    
+    <span class="chu"><strong>Tò He</strong><small>Thả và ghép</small></span>
+  </a>
+  <a class="o canh-ba" href="canh-ba/" data-nhom="danh">
+    <img src="anh/canh-ba-nho.webp" srcset="anh/canh-ba-nho.webp 540w, anh/canh-ba.webp 1080w" sizes="(max-width: 40rem) 50vw, 20vw" alt="" width="540" height="675">
+    
+    <span class="chu"><strong>Canh Ba</strong><small>Sinh tồn, giữ làng 7 đêm</small></span>
+  </a>
+  <a class="o tan-lua" href="tan-lua/" data-nhom="danh may">
+    <img src="anh/tan-lua-dt-nho.webp" srcset="anh/tan-lua-dt-nho.webp 540w, anh/tan-lua-dt.webp 1080w" sizes="(max-width: 40rem) 50vw, 20vw" alt="" width="540" height="675">
+    <span class="co"><i>Cầm ngang</i></span>
+    <span class="chu"><strong>Tàn Lửa</strong><small>Hành động roguelite</small></span>
+  </a>
+  <a class="o meo-long" href="meo-long/" data-nhom="do">
+    <img src="anh/meo-long-nho.webp" srcset="anh/meo-long-nho.webp 540w, anh/meo-long.webp 1080w" sizes="(max-width: 40rem) 50vw, 20vw" alt="" width="540" height="675">
+    <span class="co"><i>Mới</i></span>
+    <span class="chu"><strong>Mèo Lỏng</strong><small>Vật lý vui nhộn, 60 màn</small></span>
+  </a>
+  <a class="o giong" href="giong/" data-nhom="danh">
+    <img src="anh/giong-nho.webp" srcset="anh/giong-nho.webp 540w, anh/giong.webp 1080w" sizes="(max-width: 40rem) 50vw, 20vw" alt="" width="540" height="675">
+    <span class="co"><i>Cầm ngang</i></span>
+    <span class="chu"><strong>Gióng</strong><small>Ăn để lớn</small></span>
+  </a>
+  <a class="o loan-da" href="loan-da/" data-nhom="danh">
+    <img src="anh/loan-da-nho.webp" srcset="anh/loan-da-nho.webp 540w, anh/loan-da.webp 1080w" sizes="(max-width: 40rem) 50vw, 20vw" alt="" width="540" height="675">
+    <span class="co"><i>Mới</i><i>Cầm ngang</i></span>
+    <span class="chu"><strong>Loạn Đả</strong><small>Combat pixel</small></span>
+  </a>
+  <a class="o den-dau" href="den-dau/" data-nhom="do">
+    <img src="anh/den-dau-nho.webp" srcset="anh/den-dau-nho.webp 540w, anh/den-dau.webp 1080w" sizes="(max-width: 40rem) 50vw, 20vw" alt="" width="540" height="675">
+    
+    <span class="chu"><strong>Đèn Dầu</strong><small>Bí ẩn nhà cổ, 6 chương</small></span>
+  </a>
+  <a class="o net-muc" href="net-muc/" data-nhom="do">
+    <img src="anh/net-muc-nho.webp" srcset="anh/net-muc-nho.webp 540w, anh/net-muc.webp 1080w" sizes="(max-width: 40rem) 50vw, 20vw" alt="" width="540" height="675">
+    
+    <span class="chu"><strong>Nét Mực</strong><small>Giải đố vẽ, 46 màn</small></span>
+  </a>
+  <a class="o bong-sang" href="bong-sang/" data-nhom="do may" data-may>
+    <img src="anh/bong-sang-nho.webp" alt="" width="540" height="675">
+    <span class="co"><i>Cần máy tính</i></span>
+    <span class="chu"><strong>Bóng Sáng</strong><small>Giải đố đi cảnh, 25 màn</small></span>
+  </a>
+  <a class="o dao-troi" href="dao-troi/" data-nhom="danh may" data-may>
+    <img src="anh/dao-troi-nho.webp" alt="" width="540" height="675">
+    <span class="co"><i>Cần máy tính</i></span>
+    <span class="chu"><strong>Đảo Trời</strong><small>Thủ thành, 10 màn</small></span>
   </a>
 </div>
-</section>
-<section class="group trial" aria-labelledby="dang-thu">
-<header class="strip">
-  <h2 id="dang-thu">Mới, đang thử</h2>
-  <p>Chơi trên điện thoại. Loạn Đả cầm ngang, các game còn lại cầm dọc.</p>
-</header>
-<div class="posters">
-  <a class="poster loan-da" href="loan-da/">
-    <img src="anh/loan-da.webp" srcset="anh/loan-da-nho.webp 540w, anh/loan-da.webp 1080w" sizes="(max-width: 55.99rem) 100vw, 50vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Loạn Đả</h3>
-      <p class="kind">Combat pixel, cầm ngang</p>
-      <p>Một mình giữa bầy quái, đánh cho chúng bay khắp màn hình.</p>
-    </div>
-  </a>
-  <a class="poster thanh-pho" href="thanh-pho/">
-    <img src="anh/thanh-pho.webp" srcset="anh/thanh-pho-nho.webp 540w, anh/thanh-pho.webp 1080w" sizes="(max-width: 55.99rem) 100vw, 50vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Thành Phố Bỏ Túi</h3>
-      <p class="kind">Xây thành phố, tính điểm</p>
-      <p>Đặt từng toà nhà, thành phố nhỏ lớn dần trên đảo.</p>
-    </div>
-  </a>
-  <a class="poster dao-sau" href="dao-sau/">
-    <img src="anh/dao-sau.webp" srcset="anh/dao-sau-nho.webp 540w, anh/dao-sau.webp 1080w" sizes="(max-width: 55.99rem) 100vw, 50vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Đào Sâu</h3>
-      <p class="kind">Khoan, bán, nâng cấp</p>
-      <p>Lái máy khoan xuống lòng đất, càng sâu càng quý.</p>
-    </div>
-  </a>
-  <a class="poster meo-long" href="meo-long/">
-    <img src="anh/meo-long.webp" srcset="anh/meo-long-nho.webp 540w, anh/meo-long.webp 1080w" sizes="(max-width: 55.99rem) 100vw, 50vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Mèo Lỏng</h3>
-      <p class="kind">Vật lý vui nhộn, qua màn</p>
-      <p>Con mèo mềm như thạch, chui đâu cũng lọt.</p>
-    </div>
-  </a>
-<!--het-dang-thu--></div>
-</section>
-<section class="group phone" aria-labelledby="dien-thoai">
-<header class="strip">
-  <h2 id="dien-thoai">Trên điện thoại</h2>
-  <p>Gióng và Tàn Lửa cầm ngang, các game còn lại cầm dọc.</p>
-</header>
-<div class="posters">
-  <div class="scan"><svg viewBox="0 0 37 37" role="img" aria-label="Mã QR mở trang này" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h37v37H0z"/><path fill="#1a0e14" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM21 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM27 14h1v1h-1zM30 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM32 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM4 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM15 22h1v1h-1zM19 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM32 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM27 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM20 31h1v1h-1zM23 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM32 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1z"/></svg><p>Quét bằng camera điện thoại để mở trang này</p></div>
-  <a class="poster giong" href="giong/">
-    <img src="anh/giong.webp" srcset="anh/giong-nho.webp 540w, anh/giong.webp 1080w" sizes="(max-width: 55.99rem) 50vw, (max-width: 99.99rem) 33vw, 25vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Gióng</h3>
-      <p class="kind">Ăn để lớn, cầm ngang</p>
-      <p>Từ cậu bé chưa đầy một mét, ăn no rồi vươn vai đánh giặc.</p>
-    </div>
-  </a>
-  <a class="poster tan-lua" href="tan-lua/">
-    <img src="anh/tan-lua-dt.webp" srcset="anh/tan-lua-dt-nho.webp 540w, anh/tan-lua-dt.webp 1080w" sizes="(max-width: 55.99rem) 50vw, (max-width: 99.99rem) 33vw, 25vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Tàn Lửa</h3>
-      <p class="kind">Hành động roguelite, cầm ngang</p>
-      <p>Lửa vừa là máu, vừa là ánh sáng. Tung kỹ năng là đốt chính mình.</p>
-    </div>
-  </a>
-  <a class="poster to-he" href="to-he/">
-    <img src="anh/to-he.webp" srcset="anh/to-he-nho.webp 540w, anh/to-he.webp 1080w" sizes="(max-width: 55.99rem) 50vw, (max-width: 99.99rem) 33vw, 25vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Tò He</h3>
-      <p class="kind">Thả và ghép, 4 phiên chợ</p>
-      <p>Hai con giống nhau chạm vào nhau thì nặn thành con lớn hơn, tới rồng thì thôi.</p>
-    </div>
-  </a>
-  <a class="poster canh-ba" href="canh-ba/">
-    <img src="anh/canh-ba.webp" srcset="anh/canh-ba-nho.webp 540w, anh/canh-ba.webp 1080w" sizes="(max-width: 55.99rem) 50vw, (max-width: 99.99rem) 33vw, 25vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Canh Ba</h3>
-      <p class="kind">Sinh tồn, giữ làng 7 đêm</p>
-      <p>Đi tuần giữa bầy ma, giữ làng tới khi gà gáy.</p>
-    </div>
-  </a>
-  <a class="poster den-dau" href="den-dau/">
-    <img src="anh/den-dau.webp" srcset="anh/den-dau-nho.webp 540w, anh/den-dau.webp 1080w" sizes="(max-width: 55.99rem) 50vw, (max-width: 99.99rem) 33vw, 25vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Đèn Dầu</h3>
-      <p class="kind">Bí ẩn nhà cổ, 6 chương</p>
-      <p>Ngón tay là ngọn đèn. Soi từng góc nhà để tìm ra điều cả nhà không ai nhắc tới.</p>
-    </div>
-  </a>
-  <a class="poster net-muc" href="net-muc/">
-    <img src="anh/net-muc.webp" srcset="anh/net-muc-nho.webp 540w, anh/net-muc.webp 1080w" sizes="(max-width: 55.99rem) 50vw, (max-width: 99.99rem) 33vw, 25vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Nét Mực</h3>
-      <p class="kind">Giải đố vẽ, 46 màn</p>
-      <p>Vẽ một nét, nét ấy thành cầu, thành dốc cho giọt mực đi qua.</p>
-    </div>
-  </a>
+<details class="nhap">
+<summary>Game nháp (6)</summary>
+<div class="luoi">
+  <a class="o doi-vit" href="doi-vit/"><img src="anh/doi-vit-nho.webp" alt="" loading="lazy" width="540" height="675"><span class="chu"><strong>Đội Quân Vịt</strong></span></a>
+  <a class="o nhat-chem" href="nhat-chem/"><img src="anh/nhat-chem-nho.webp" alt="" loading="lazy" width="540" height="675"><span class="chu"><strong>Nhát Chém</strong></span></a>
+  <a class="o no-than" href="no-than/"><img src="anh/no-than-nho.webp" alt="" loading="lazy" width="540" height="675"><span class="chu"><strong>Nỏ Thần</strong></span></a>
+  <a class="o chieu-tet" href="chieu-tet/"><img src="anh/chieu-tet-nho.webp" alt="" loading="lazy" width="540" height="675"><span class="chu"><strong>Chiếu Tết</strong></span></a>
+  <a class="o co-nguoi" href="co-nguoi/"><img src="anh/co-nguoi-nho.webp" alt="" loading="lazy" width="540" height="675"><span class="chu"><strong>Cờ Người</strong></span></a>
+  <a class="o quan-dem" href="quan-dem/"><img src="anh/quan-dem-nho.webp" alt="" loading="lazy" width="540" height="675"><span class="chu"><strong>Quán Đêm</strong></span></a>
 </div>
-</section>
-<section class="group drafts" aria-labelledby="nhap">
-<header class="strip">
-  <h2 id="nhap">Game nháp</h2>
-  <p>Có thể chơi thử. Quán Đêm cầm ngang, các game còn lại cầm dọc.</p>
-</header>
-<div class="posters">
-  <a class="poster no-than" href="no-than/">
-    <img src="anh/no-than.webp" srcset="anh/no-than-nho.webp 540w, anh/no-than.webp 1080w" loading="lazy" sizes="(max-width: 55.99rem) 50vw, 25vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Nỏ Thần</h3>
-      <p class="kind">Bắn nảy roguelite, 3 luỹ</p>
-      <p>Kéo nỏ rồi thả tay, tên nảy khắp thành Cổ Loa.</p>
-    </div>
-  </a>
-  <a class="poster chieu-tet" href="chieu-tet/">
-    <img src="anh/chieu-tet.webp" srcset="anh/chieu-tet-nho.webp 540w, anh/chieu-tet.webp 1080w" loading="lazy" sizes="(max-width: 55.99rem) 50vw, 25vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Chiếu Tết</h3>
-      <p class="kind">Ghép bộ tam cúc, roguelite</p>
-      <p>Ghép bộ bài, bày đồ Tết lên mâm, thắng qua từng chiếu.</p>
-    </div>
-  </a>
-  <a class="poster co-nguoi" href="co-nguoi/">
-    <img src="anh/co-nguoi.webp" srcset="anh/co-nguoi-nho.webp 540w, anh/co-nguoi.webp 1080w" loading="lazy" sizes="(max-width: 55.99rem) 50vw, 25vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Cờ Người</h3>
-      <p class="kind">Cờ chiến thuật, 3 sân</p>
-      <p>Một quân tướng, một bàn cờ, mỗi thẻ là một nước đi.</p>
-    </div>
-  </a>
-  <a class="poster quan-dem" href="quan-dem/">
-    <img src="anh/quan-dem.webp" srcset="anh/quan-dem-nho.webp 540w, anh/quan-dem.webp 1080w" loading="lazy" sizes="(max-width: 55.99rem) 50vw, 25vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Quán Đêm</h3>
-      <p class="kind">Nấu phở theo truyện, cầm ngang</p>
-      <p>Gánh phở mở lúc nửa đêm, khách là những người chưa về được.</p>
-    </div>
-  </a>
-  <a class="poster nhat-chem" href="nhat-chem/">
-    <img src="anh/nhat-chem.webp" srcset="anh/nhat-chem-nho.webp 540w, anh/nhat-chem.webp 1080w" loading="lazy" sizes="(max-width: 55.99rem) 100vw, 20vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Nhát Chém</h3>
-      <p class="kind">Chém đúng nhịp</p>
-      <p>Chờ địch hở rồi vuốt một nhát.</p>
-    </div>
-  </a>
-  <a class="poster doi-vit" href="doi-vit/">
-    <img src="anh/doi-vit.webp" srcset="anh/doi-vit-nho.webp 540w, anh/doi-vit.webp 1080w" loading="lazy" sizes="(max-width: 55.99rem) 50vw, 17vw" alt="" width="1080" height="1350">
-    <div>
-      <h3>Đội Quân Vịt</h3>
-      <p class="kind">Vui nhộn, qua màn</p>
-      <p>Dắt một con vịt qua cổng nhân, thành trăm con lao vào trùm.</p>
-    </div>
-  </a>
-</div>
-</section>
+</details>
 </main>
 <footer>
-  <h1>Tám game, mở là chơi</h1>
-  <p>Không phải cài gì. Tiến trình lưu trong trình duyệt này. Trang có đếm lượt chơi ẩn danh. <a href="GIAY-PHEP-BEN-THU-BA.txt">Giấy phép nguồn mở</a></p>
+  <p>Không phải cài gì, tiến trình lưu trong trình duyệt này. Trang có đếm lượt chơi ẩn danh. <a href="GIAY-PHEP-BEN-THU-BA.txt">Giấy phép nguồn mở</a></p>
 </footer>
+<script>
+(function () {
+  var G = {"thanh-pho": ["Thành Phố Bỏ Túi", "Xây thành phố, 6 đảo", "Đặt từng toà nhà, thành phố nhỏ lớn dần trên đảo.", "thanh-pho"], "dao-sau": ["Đào Sâu", "Khoan và nâng cấp", "Lái máy khoan xuống lòng đất, càng sâu càng quý.", "dao-sau"], "to-he": ["Tò He", "Thả và ghép", "Hai con giống nhau chạm vào nhau thì nặn thành con lớn hơn.", "to-he"], "canh-ba": ["Canh Ba", "Sinh tồn, giữ làng 7 đêm", "Đi tuần giữa bầy ma, giữ làng tới khi gà gáy.", "canh-ba"], "tan-lua": ["Tàn Lửa", "Hành động roguelite", "Lửa vừa là máu, vừa là ánh sáng. Tung kỹ năng là đốt chính mình.", "tan-lua-dt"], "meo-long": ["Mèo Lỏng", "Vật lý vui nhộn, 60 màn", "Con mèo mềm như thạch, chui đâu cũng lọt.", "meo-long"], "giong": ["Gióng", "Ăn để lớn", "Từ cậu bé chưa đầy một mét, ăn no rồi vươn vai đánh giặc.", "giong"], "loan-da": ["Loạn Đả", "Combat pixel", "Một mình giữa bầy quái, đánh cho chúng bay khắp màn hình.", "loan-da"], "den-dau": ["Đèn Dầu", "Bí ẩn nhà cổ, 6 chương", "Ngón tay là ngọn đèn, soi từng góc nhà.", "den-dau"], "net-muc": ["Nét Mực", "Giải đố vẽ, 46 màn", "Vẽ một nét, nét ấy thành cầu, thành dốc cho giọt mực đi qua.", "net-muc"]}, K = 'game-studio:choi-cuoi', to = document.getElementById('to'), nut = document.querySelectorAll('.loc button'), o = document.querySelectorAll('#luoi .o');
+  // Game mở gần nhất lên ô to, để bấm một cái là chơi tiếp.
+  function tiep() {
+    var s = null; try { s = localStorage.getItem(K); } catch (e) {}
+    if (!s || !Object.prototype.hasOwnProperty.call(G, s)) return;
+    var g = G[s]; to.className = 'to ' + s; to.href = s + '/'; to.querySelector('img').src = 'anh/' + g[3] + '.webp';
+    to.querySelector('h2').textContent = g[0]; to.querySelector('.kieu').textContent = g[1]; to.querySelector('.mo').textContent = g[2]; to.querySelector('.nut').textContent = 'Chơi tiếp';
+  }
+  tiep(); addEventListener('pageshow', function (e) { if (e.persisted) tiep(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.o'); if (a) try { localStorage.setItem(K, a.getAttribute('href').slice(0, -1)); } catch (x) {}
+    var b = e.target.closest('.loc button'); if (!b) return;
+    nut.forEach(function (n) { n.setAttribute('aria-pressed', n === b); });
+    o.forEach(function (x) { x.hidden = !!b.dataset.loc && x.dataset.nhom.split(' ').indexOf(b.dataset.loc) < 0; });
+    var y = document.querySelector('main').offsetTop; if (scrollY > y) scrollTo(0, y);
+  });
+})();
+</script>
 </body>
 </html>
