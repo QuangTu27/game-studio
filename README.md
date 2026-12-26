@@ -2,6 +2,10 @@
 
 Tám game chơi ngay trên trình duyệt: **https://quangtu27.github.io/game-studio/**
 
+## Mới, đang thử
+
+- [Nhát Chém](https://quangtu27.github.io/game-studio/nhat-chem/): chém đúng nhịp. Chờ địch hở rồi vuốt một nhát.
+
 ## Trên điện thoại
 
 Gióng và Tàn Lửa cầm ngang, các game còn lại cầm dọc. Chơi được cả khi mất mạng sau lần mở đầu.

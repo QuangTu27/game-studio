@@ -70,5 +70,11 @@
   "ten": "Cờ Người",
   "cap_nhat": "2026-12-26",
   "anh": "co-nguoi.webp"
+ },
+ {
+  "slug": "nhat-chem",
+  "ten": "Nhát Chém",
+  "cap_nhat": "2026-12-26",
+  "anh": "nhat-chem.webp"
  }
 ]
