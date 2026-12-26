@@ -7,7 +7,6 @@ Tám game chơi ngay trên trình duyệt: **https://quangtu27.github.io/game-st
 - [Mèo Lỏng](https://quangtu27.github.io/game-studio/meo-long/): vật lý vui nhộn, qua màn. Con mèo mềm như thạch, chui đâu cũng lọt.
 - [Đào Sâu](https://quangtu27.github.io/game-studio/dao-sau/): khoan, bán, nâng cấp. Lái máy khoan xuống lòng đất, càng sâu càng quý.
 - [Thành Phố Bỏ Túi](https://quangtu27.github.io/game-studio/thanh-pho/): xây thành phố, tính điểm. Đặt từng toà nhà, thành phố nhỏ lớn dần trên đảo.
-- [Nhát Chém](https://quangtu27.github.io/game-studio/nhat-chem/): chém đúng nhịp. Chờ địch hở rồi vuốt một nhát.
 
 ## Trên điện thoại
 
@@ -36,6 +35,7 @@ Có thể chơi thử.
 - [Chiếu Tết](https://quangtu27.github.io/game-studio/chieu-tet/): ghép bộ tam cúc, roguelite. Ghép bộ bài, bày đồ Tết lên mâm, thắng qua từng chiếu.
 - [Cờ Người](https://quangtu27.github.io/game-studio/co-nguoi/): cờ chiến thuật, 3 sân. Một quân tướng, một bàn cờ, mỗi thẻ là một nước đi.
 - [Quán Đêm](https://quangtu27.github.io/game-studio/quan-dem/): nấu phở theo truyện, cầm ngang. Gánh phở mở lúc nửa đêm, khách là những người chưa về được.
+- [Nhát Chém](https://quangtu27.github.io/game-studio/nhat-chem/): chém đúng nhịp. Chờ địch hở rồi vuốt một nhát.
 
 Không phải cài gì. Tiến trình lưu trong trình duyệt của bạn.
 
