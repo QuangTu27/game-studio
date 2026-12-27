@@ -1,5 +1,5 @@
 // Bóng Sáng: chơi được khi mất mạng. Nhiều trò chơi chung một địa chỉ, nên chỉ đụng tới kho của chính mình (tên bắt đầu bằng "bong-sang-").
-const VER = '3afd1c04cd', CACHE = 'bong-sang-' + VER;
+const VER = '570f91907f', CACHE = 'bong-sang-' + VER;
 const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-180.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => fetch(new Request(f, { cache: 'reload' })).then((r) => (r.ok ? c.put(f, r) : undefined))))).then(() => self.skipWaiting()));
