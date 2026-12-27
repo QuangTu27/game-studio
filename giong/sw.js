@@ -1,5 +1,5 @@
 // Thánh Gióng: chơi được khi mất mạng. Chỉ đụng tới kho của chính mình (tên bắt đầu bằng giong).
-const VER = 'b154d80391', CACHE = 'giong-' + VER;
+const VER = 'a80988bb0e', CACHE = 'giong-' + VER;
 const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-180.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => fetch(new Request(f, { cache: 'reload' })).then((r) => (r.ok ? c.put(f, r) : undefined))))).then(() => self.skipWaiting()));
