@@ -12,7 +12,7 @@ Chơi ngay trên trình duyệt: **https://quangtu27.github.io/game-studio/**
 - [Loạn Đả](https://quangtu27.github.io/game-studio/loan-da/): combat pixel. Chạm để chém, vuốt để hất, đập và lao. Tự nối thành chiêu của bạn. Cầm ngang.
 - [Đèn Dầu](https://quangtu27.github.io/game-studio/den-dau/): bí ẩn nhà cổ, 6 chương. Ngón tay là ngọn đèn, soi từng góc nhà.
 - [Nét Mực](https://quangtu27.github.io/game-studio/net-muc/): giải đố vẽ, 46 màn. Vẽ một nét, nét ấy thành cầu, thành dốc cho giọt mực đi qua.
-- [Bóng Sáng](https://quangtu27.github.io/game-studio/bong-sang/): giải đố đi cảnh, 25 màn. Dời ngọn đèn, bóng đổ thành đường đi. Cần máy tính.
+- [Bóng Sáng](https://quangtu27.github.io/game-studio/bong-sang/): giải đố đi cảnh, 25 màn. Dời ngọn đèn, bóng đổ thành đường đi. Cầm ngang.
 - [Đảo Trời](https://quangtu27.github.io/game-studio/dao-troi/): thủ thành, 10 màn. Nâng, hạ đất trên đảo bay để bẻ đường của địch. Cần máy tính.
 
 ## Game nháp
