@@ -1,5 +1,5 @@
 // Canh Ba: chơi được khi mất mạng. Chỉ đụng tới kho của chính mình (tên bắt đầu bằng canh-ba).
-const VER = '42995dc722', CACHE = 'canh-ba-' + VER;
+const VER = 'c274308955', CACHE = 'canh-ba-' + VER;
 const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-180.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => fetch(new Request(f, { cache: 'reload' })).then((r) => (r.ok ? c.put(f, r) : undefined))))).then(() => self.skipWaiting()));

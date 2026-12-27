@@ -1,5 +1,5 @@
 {
-  "name": "Tàn Lửa", "short_name": "Tàn Lửa", "description": "Bạn là đốm lửa cuối cùng. Cháy to thì sáng, cháy nhỏ thì sống.", "lang": "vi",
+  "name": "Tàn Lửa", "short_name": "Tàn Lửa", "description": "Bạn là một đốm lửa nhỏ. Cháy to thì sáng, cháy nhỏ thì sống.", "lang": "vi",
   "start_url": "./", "scope": "./", "id": "./", "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "orientation": "landscape",
   "background_color": "#050408", "theme_color": "#050408", "categories": ["games"],
   "icons": [
