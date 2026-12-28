@@ -16,6 +16,10 @@ Chơi ngay trên trình duyệt: **https://quangtu27.github.io/game-studio/**
 - [Bóng Sáng](https://quangtu27.github.io/game-studio/bong-sang/): giải đố đi cảnh, 25 màn. Dời ngọn đèn, bóng đổ thành đường đi. Cầm ngang.
 - [Đảo Trời](https://quangtu27.github.io/game-studio/dao-troi/): thủ thành, 10 màn. Nâng, hạ đất trên đảo bay để bẻ đường của địch. Cần máy tính.
 
+## Không phải game
+
+- [Gói Ghém](https://quangtu27.github.io/game-studio/goi-ghem/): làm giấy gói quà in mặt người nhận.
+
 ## Game nháp
 
 Có thể chơi thử.
