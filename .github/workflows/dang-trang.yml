@@ -1,0 +1,27 @@
+# Đăng nguyên các tệp trong kho lên GitHub Pages, không qua bước dựng nào khác.
+name: Đăng trang
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: dang-trang
+  cancel-in-progress: false
+jobs:
+  dang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.dang.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: dang
+        uses: actions/deploy-pages@v5
