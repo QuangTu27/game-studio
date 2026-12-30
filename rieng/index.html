@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Trang riêng</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0a3f97" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Trang riêng" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="icon" type="image/png" href="./bieu-tuong-180.png" />
+<link rel="apple-touch-icon" href="./bieu-tuong-180.png" />
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#0a3f97;color:#fff;font:17px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+main{width:100%;max-width:340px;display:grid;gap:14px}
+img{width:76px;height:76px;border-radius:18px;margin:0 auto}
+label{font-weight:600}
+form{display:grid;gap:12px}
+input{width:100%;min-width:0;border:0;border-radius:12px;padding:0 14px;height:56px;font:inherit;font-size:18px;color:#10142f;background:#fff;outline:none;-webkit-user-select:text;user-select:text}
+input:focus{box-shadow:0 0 0 3px #ffc61e}
+#mk{height:64px;text-align:center;font-size:34px;letter-spacing:.5em;text-indent:.5em}
+#f label{text-align:center;font-size:19px}
+.nut{height:52px;border:0;border-radius:12px;background:#ffc61e;color:#171a38;font-family:inherit;font-size:18px;font-weight:700}
+#tin{min-height:26px;margin:0;text-align:center}
+#thanh{height:8px;border-radius:4px;background:#ffffff33;overflow:hidden}#thanh i{display:block;height:100%;width:0;background:#ffc61e}
+[hidden]{display:none!important}
+@media (max-height:430px){img{display:none}main{gap:10px}}
+</style>
+</head>
+<body>
+<main>
+<img src="./bieu-tuong-180.png" alt="" />
+<form id="f" hidden>
+<label for="mk">Nhập 4 số</label>
+<input id="mk" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-describedby="tin" />
+</form>
+<form id="g" hidden>
+<label for="lk">Dán link đầy đủ</label>
+<input id="lk" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+<button class="nut">Tiếp tục</button>
+</form>
+<div id="thanh" hidden><i></i></div>
+<p id="tin" role="status"></p>
+<button id="lai" class="nut" hidden>Thử lại</button>
+</main>
+<script>
+(async () => {
+  const P = {"salt":"5v2JmXBoNeBtrYQyWHcc6Q==","vong":1000000,"dau":"edWAnjStdRrKWhsLOULdms8ueBT1J4P5E89lr7o5g2o=","thu":"I0XTJn5PkWJZKOqD+Kq/XoQL86Pvbo/U9AKTELlec/I=","ten":"2abcf76131.bin","nang":8123252}, $ = (i) => document.getElementById(i), KHO = 'rieng.khoa', S = crypto.subtle, b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)), tin = (t) => { $('tin').textContent = t; };
+  let goi = null, hien = false; const mb = (n) => (n / 1048576).toFixed(1).replace('.', ',');
+  const tai = () => (goi ??= (async () => {
+    const r = await fetch('./' + P.ten); if (!r.ok) throw new Error('tai'); const R = r.body.getReader(), D = new Uint8Array(P.nang); let n = 0;
+    for (;;) { const { done, value } = await R.read(); if (done) break; if (n + value.length > D.length) throw new Error('tai'); D.set(value, n); n += value.length; if (hien) { $('thanh').firstChild.style.width = n / P.nang * 100 + '%'; tin('Đang tải ' + mb(n) + ' / ' + mb(P.nang) + ' MB'); } }
+    if (n !== P.nang) throw new Error('tai'); return D;
+  })().catch((e) => { goi = null; throw e; }));
+  const giai = (k, d) => S.decrypt({ name: 'AES-GCM', iv: d.subarray(0, 12) }, k, d.subarray(12)), nap = (raw) => S.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const dung = async (k) => { try { await giai(k, b(P.thu)); return true; } catch { return false; } };
+  async function vao(k) {
+    $('f').hidden = true; $('lai').hidden = true; $('thanh').hidden = false; hien = true; tin('Đang tải');
+    let h; try { const d = await tai(); tin('Đang mở'); h = await new Response(new Blob([await giai(k, d)]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
+    catch (e) { hien = false; $('thanh').hidden = true; tin(typeof DecompressionStream === 'undefined' ? 'Trình duyệt này cũ quá, cần iOS 16.4 trở lên.' : 'Chưa tải được. Kiểm tra mạng rồi thử lại.'); $('lai').hidden = false; $('lai').onclick = () => location.reload(); return; }
+    document.open(); document.write(h); document.close();
+  }
+  if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  const lay = (n) => { try { return localStorage.getItem(n); } catch { return null; } }, cat = (n, v) => { try { localStorage.setItem(n, v); } catch { /* bị chặn thì lần sau nhập lại */ } };
+  const cu = lay(KHO); if (cu) { const k = await nap(b(cu)); if (await dung(k)) return vao(k); }
+  // Đoạn mã dài nằm sau dấu # của link: không gửi lên máy chủ, thiếu nó thì 4 số không mở được gì.
+  const dungMa = async (m) => !!m && btoa(String.fromCharCode(...new Uint8Array(await S.digest('SHA-256', new TextEncoder().encode(m))))) === P.dau;
+  let ma = null; const nhan = async (s) => { for (const m of (s.match(/[\w-]{22}/g) ?? [])) if (await dungMa(m)) { ma = m; cat('rieng.ma', m); return true; } return false; };
+  const hoi = () => { $('g').hidden = true; $('f').hidden = false; tin(''); $('mk').focus(); tai().catch(() => {}); };
+  if (await nhan(location.hash) || await nhan(lay('rieng.ma') ?? '')) hoi(); else { $('g').hidden = false; tin('Link này thiếu phần cuối nên chưa mở được.'); }
+  addEventListener('hashchange', async () => { if (!ma && await nhan(location.hash)) hoi(); });
+  $('g').onsubmit = async (e) => { e.preventDefault(); if (await nhan($('lk').value)) { history.replaceState(null, '', '#' + ma); hoi(); } else tin('Link chưa đúng, chép lại cả dòng nhé.'); };
+  let ban = false; $('f').onsubmit = (e) => { e.preventDefault(); thu(); }; $('mk').oninput = () => { $('mk').value = $('mk').value.replace(/\D/g, ''); if ($('mk').value.length === 4) thu(); };
+  async function thu() {
+    const s = $('mk').value; if (ban) return; if (s.length < 4) return tin('Nhập đủ 4 số nhé.'); ban = true; tin('Đang kiểm tra');
+    const g = await S.importKey('raw', new TextEncoder().encode(s + '.' + ma), 'PBKDF2', false, ['deriveBits']), raw = new Uint8Array(await S.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b(P.salt), iterations: P.vong }, g, 256)), k = await nap(raw);
+    ban = false; if (!await dung(k)) { $('mk').value = ''; $('mk').focus(); return tin('Sai rồi, thử lại nhé.'); }
+    cat(KHO, btoa(String.fromCharCode(...raw))); $('mk').blur(); vao(k);
+  }
+})();
+</script>
+</body>
+</html>
