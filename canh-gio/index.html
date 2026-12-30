@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canh Giờ: hẹn giờ nấu ăn</title>
+<meta name="description" content="Hẹn giờ nấu ăn trên máy tính và điện thoại. Bấm số phút là chạy, hẹn nhiều món cùng lúc, chữ số to nhìn từ xa.">
+<meta name="theme-color" content="#FFE896">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Canh Giờ">
+<meta property="og:title" content="Canh Giờ">
+<meta property="og:image" content="https://quangtu27.github.io/game-studio/canh-gio/bia.jpg">
+<meta property="og:description" content="Hẹn giờ nấu ăn, bấm số phút là chạy.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap">
+<link rel="stylesheet" href="kieu.css">
+</head>
+<body class="trong">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dung" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-chay" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+  <symbol id="i-bo" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-them" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-tru" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+  <symbol id="i-cai" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+  <symbol id="i-nho" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M13 13h5v3h-5z" fill="currentColor"/></symbol>
+</svg>
+
+<button id="chan" type="button" hidden>Chạm vào đây để chuông kêu được</button>
+<ul id="bep" aria-label="Các món đang hẹn giờ"></ul>
+
+<section id="chon" aria-label="Hẹn giờ mới">
+  <header>
+    <h1>Canh Giờ</h1>
+    <button type="button" class="tron" id="moCai" aria-label="Cài đặt"><svg><use href="#i-cai"/></svg></button>
+    <button type="button" class="tron" id="dongChon" aria-label="Đóng"><svg><use href="#i-bo"/></svg></button>
+  </header>
+  <button type="button" id="moChon"><svg><use href="#i-them"/></svg>Thêm món</button>
+  <form id="go" autocomplete="off">
+    <input id="cau" name="cau" type="text" enterkeyhint="go" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Món gì, mấy phút?" aria-label="Món gì, mấy phút?">
+    <button type="button" id="mic" aria-label="Nói để hẹn giờ" hidden><svg><use href="#i-mic"/></svg></button>
+    <button type="submit" id="hen" disabled>Hẹn</button>
+  </form>
+  <p id="loi">Bấm một ly là chạy ngay. Hoặc gõ <b>trứng 7</b> rồi bấm Hẹn.</p>
+  <div id="phut" role="group" aria-label="Số phút"></div>
+  <div id="cacMon">
+    <div class="dau"><h2>Món hay nấu</h2><button type="button" id="suaMon" aria-pressed="false">Sửa</button></div>
+    <div id="mon"></div>
+  </div>
+  <button type="button" class="tron" id="nho" aria-label="Mở cửa sổ nhỏ luôn nổi trên màn hình" title="Cửa sổ nhỏ, luôn nổi trên cùng" hidden><svg><use href="#i-nho"/></svg></button>
+</section>
+
+<div id="bao" role="status" aria-live="polite"></div>
+
+<dialog id="cai" aria-labelledby="tenCai"><div class="the">
+  <div class="dau"><h2 id="tenCai">Cài đặt</h2><button type="button" class="tron" id="dongCai" aria-label="Đóng"><svg><use href="#i-bo"/></svg></button></div>
+  <fieldset id="chuong"><legend>Tiếng chuông</legend></fieldset>
+  <label class="gat" id="hangDoc"><span>Đọc tên món khi xong<small id="ghiDoc"></small></span><input type="checkbox" id="doc" role="switch"></label>
+  <label class="gat" id="hangKhoa"><span>Kêu cả khi khóa màn hình<small>Trong lúc hẹn giờ, nhạc từ app khác sẽ tạm dừng.</small></span><input type="checkbox" id="khoa" role="switch"></label>
+  <div class="hang" id="hangBao"><span>Thông báo<small id="ghiBao"></small></span><button type="button" id="batBao">Bật</button></div>
+  <div class="hang" id="hangApp"><span>Cài vào máy<small id="ghiApp"></small></span><button type="button" id="caiApp" hidden>Cài</button></div>
+</div></dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

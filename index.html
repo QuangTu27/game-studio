@@ -119,6 +119,7 @@ a { color: inherit; } button { font: inherit; color: inherit; border: 0; cursor:
 /* Trang khác không phải game: Gói Ghém (giay-goi-qua). */
 .khac { display: grid; grid-template-columns: 42% minmax(0, 1fr); align-items: center; max-width: 40rem; margin: 1.6rem auto 0; width: calc(100% - 2 * var(--le)); border-radius: 1.1rem; overflow: hidden; background: #1F7F68; color: #fff; text-decoration: none; }
 .khac img { display: block; width: 100%; height: 8rem; object-fit: cover; } .khac span { padding: .8rem 1.1rem; } .khac strong { display: block; font-size: 1.5rem; line-height: 1.15; } .khac small { display: block; margin-top: .2rem; font-size: 1.0625rem; line-height: 1.25; }
+.khac.cg { margin-top: .9rem; background: #FFC62E; color: #26103D; } .khac.cg img { object-position: left; }
 
 .nhap { margin: 1.5rem var(--le) 0; border-top: 2px solid rgb(from var(--chu) r g b / .2); }
 .nhap summary { display: flex; align-items: center; justify-content: center; min-height: 3.25rem; font-size: 1.2rem; font-weight: 700; cursor: pointer; list-style: none; }
@@ -204,6 +205,7 @@ footer { text-align: center; padding: 1rem var(--le) max(1.5rem, env(safe-area-i
 </div>
 </main>
 <a class="khac" href="goi-ghem/"><img src="goi-ghem/bia.jpg" alt="" loading="lazy" width="1200" height="630"><span><strong>Gói Ghém</strong><small>Làm giấy gói quà in mặt người nhận</small></span></a>
+<a class="khac cg" href="canh-gio/"><img src="canh-gio/bia.jpg" alt="" loading="lazy" width="1200" height="630"><span><strong>Canh Giờ</strong><small>Hẹn giờ nấu ăn, bấm số phút là chạy</small></span></a>
 <details class="nhap">
 <summary>Game nháp (6)</summary>
 <div>
