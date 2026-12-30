@@ -2,6 +2,7 @@
 
 Chơi ngay trên trình duyệt: **https://quangtu27.github.io/game-studio/**
 
+- [V.League Head Soccer](https://quangtu27.github.io/game-studio/vleague/): bóng đá, 14 đội. Chọn đội bóng của bạn, sút, đánh đầu, tung tuyệt chiêu để vô địch. Cầm ngang.
 - [Thành Phố Bỏ Túi](https://quangtu27.github.io/game-studio/thanh-pho/): xây thành phố, 6 đảo. Đặt từng toà nhà, thành phố nhỏ lớn dần trên đảo.
 - [Đào Sâu](https://quangtu27.github.io/game-studio/dao-sau/): khoan và nâng cấp. Lái máy khoan xuống lòng đất, càng sâu càng quý.
 - [Cuộn Len](https://quangtu27.github.io/game-studio/cuon-len/): kéo sợi tính điểm. Kéo một nét qua các con giống nhau, đan khăn cho cừu.
@@ -33,4 +34,4 @@ Có thể chơi thử.
 
 Không phải cài gì. Tiến trình lưu trong trình duyệt của bạn.
 
-Các game dùng PixiJS, three.js, planck, pixelfx và những bộ chữ nguồn mở; giấy phép ở [GIAY-PHEP-BEN-THU-BA.txt](GIAY-PHEP-BEN-THU-BA.txt).
+Các game dùng PixiJS, three.js, Phaser, planck, pixelfx và những bộ chữ nguồn mở; giấy phép ở [GIAY-PHEP-BEN-THU-BA.txt](GIAY-PHEP-BEN-THU-BA.txt).

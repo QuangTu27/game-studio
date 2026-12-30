@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>V.League Head Soccer</title>
+<!-- bộ đếm chạy cùng game, xem goi-vleague.mjs: <script src="../dem.js" async></script> -->
+<meta name="description" content="Bóng đá đầu to V.League: sút, đánh đầu, vô địch." />
+<meta property="og:title" content="V.League Head Soccer" />
+<meta property="og:description" content="Bóng đá đầu to V.League: sút, đánh đầu, vô địch." />
+<meta property="og:image" content="https://quangtu27.github.io/game-studio/anh/vleague.webp" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0a3f97" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="V.League" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="apple-touch-icon" href="./icon-180.png" />
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#0a3f97;color:#fff;font:17px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+main{width:100%;max-width:340px;display:grid;gap:14px}
+img{width:76px;height:76px;border-radius:18px;margin:0 auto}
+.nut{height:52px;border:0;border-radius:12px;background:#ffc61e;color:#171a38;font-family:inherit;font-size:18px;font-weight:700}
+#tin{min-height:26px;margin:0;text-align:center}
+#thanh{height:8px;border-radius:4px;background:#ffffff33;overflow:hidden}#thanh i{display:block;height:100%;width:0;background:#ffc61e}
+[hidden]{display:none!important}
+@media (max-height:430px){img{display:none}main{gap:10px}}
+</style>
+</head>
+<body>
+<main>
+<img src="./icon-180.png" alt="" />
+<div id="thanh" hidden><i></i></div>
+<p id="tin" role="status"></p>
+<button id="lai" class="nut" hidden>Thử lại</button>
+</main>
+<script>
+(async () => {
+  const P = {"khoa":"SxlXg72U7S6s+zYKSiSYihKIOENESHkgr1LHXjcAR/0=","ten":"426fb01eb0.bin","nang":8136777}, $ = (i) => document.getElementById(i), S = crypto.subtle, b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)), tin = (t) => { $('tin').textContent = t; };
+  let goi = null, hien = false; const mb = (n) => (n / 1048576).toFixed(1).replace('.', ',');
+  const tai = () => (goi ??= (async () => {
+    const r = await fetch('./' + P.ten); if (!r.ok) throw new Error('tai'); const R = r.body.getReader(), D = new Uint8Array(P.nang); let n = 0;
+    for (;;) { const { done, value } = await R.read(); if (done) break; if (n + value.length > D.length) throw new Error('tai'); D.set(value, n); n += value.length; if (hien) { $('thanh').firstChild.style.width = n / P.nang * 100 + '%'; tin('Đang tải ' + mb(n) + ' / ' + mb(P.nang) + ' MB'); } }
+    if (n !== P.nang) throw new Error('tai'); return D;
+  })().catch((e) => { goi = null; throw e; }));
+  const giai = (k, d) => S.decrypt({ name: 'AES-GCM', iv: d.subarray(0, 12) }, k, d.subarray(12)), nap = (raw) => S.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  async function vao(k) {
+    $('lai').hidden = true; $('thanh').hidden = false; hien = true; tin('Đang tải');
+    let h; try { const d = await tai(); tin('Đang mở'); h = await new Response(new Blob([await giai(k, d)]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
+    catch (e) { hien = false; $('thanh').hidden = true; tin(typeof DecompressionStream === 'undefined' ? 'Trình duyệt này cũ quá, cần iOS 16.4 trở lên.' : 'Chưa tải được. Kiểm tra mạng rồi thử lại.'); $('lai').hidden = false; $('lai').onclick = () => location.reload(); return; }
+    document.open(); document.write(h); document.close();
+  }
+  if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  vao(await nap(b(P.khoa)));
+})();
+</script>
+</body>
+</html>
