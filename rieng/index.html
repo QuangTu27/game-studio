@@ -49,7 +49,7 @@ input:focus{box-shadow:0 0 0 3px #ffc61e}
 </main>
 <script>
 (async () => {
-  const P = {"khoa":"EroSsqCogaXN6peaKrNi3jLmjqbItQVOtPd+h8vIz7c=","thu":"QV9pV53P58FKXbYRER4A+YubU5p0iaV29q37d03FA/A=","ten":"dfb360f834.bin","nang":8127708}, $ = (i) => document.getElementById(i), KHO = 'rieng.khoa', S = crypto.subtle, b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)), tin = (t) => { $('tin').textContent = t; };
+  const P = {"khoa":"qrktAwNjUHK63/cfbu9CMcZSaLemV/mJOxPKS+iKYJc=","thu":"J7HLnwarE1fuMlrey24sOG6I8ryaFdn/zyRZezCEnMg=","ten":"034857ca48.bin","nang":8136693}, $ = (i) => document.getElementById(i), KHO = 'rieng.khoa', S = crypto.subtle, b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)), tin = (t) => { $('tin').textContent = t; };
   let goi = null, hien = false; const mb = (n) => (n / 1048576).toFixed(1).replace('.', ',');
   const tai = () => (goi ??= (async () => {
     const r = await fetch('./' + P.ten); if (!r.ok) throw new Error('tai'); const R = r.body.getReader(), D = new Uint8Array(P.nang); let n = 0;
