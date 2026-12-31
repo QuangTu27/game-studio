@@ -1,5 +1,5 @@
 // Mở được khi mất mạng. Chỉ đụng tới kho của chính trang này.
-const CACHE = 'vleague-8b483e45', TEP = ['./', './426fb01eb0.bin', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const CACHE = 'vleague-ae2c210a', TEP = ['./', './36c64e0c5a.bin', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then(async (c) => { for (const f of TEP) { const co = f.endsWith('.bin') && await caches.match(new URL(f, location.href).href); const r = co || await fetch(new Request(f, { cache: f === './' ? 'reload' : 'default' })); if (!r.ok) throw new Error(f); await c.put(f, r); } }).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('vleague-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
