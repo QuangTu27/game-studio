@@ -40,7 +40,7 @@ img{width:76px;height:76px;border-radius:18px;margin:0 auto}
 </main>
 <script>
 (async () => {
-  const P = {"khoa":"4nZ2zB0ghHgS1HbUBKZJrZ9y9YS8rQr5HRUshGn06fU=","ten":"01d7baf363.bin","nang":7124109}, $ = (i) => document.getElementById(i), S = crypto.subtle, b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)), tin = (t) => { $('tin').textContent = t; };
+  const P = {"khoa":"iGhrVF2nNoKODxDL1SWqFg4QxMkJom75L0SALGqmxSY=","ten":"99611d5c8a.bin","nang":7903728}, $ = (i) => document.getElementById(i), S = crypto.subtle, b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)), tin = (t) => { $('tin').textContent = t; };
   let goi = null, hien = false; const mb = (n) => (n / 1048576).toFixed(1).replace('.', ',');
   const tai = () => (goi ??= (async () => {
     const r = await fetch('./' + P.ten); if (!r.ok) throw new Error('tai'); const R = r.body.getReader(), D = new Uint8Array(P.nang); let n = 0;

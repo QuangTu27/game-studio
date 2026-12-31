@@ -1,5 +1,5 @@
 // Mở được khi mất mạng. Chỉ đụng tới kho của chính trang này.
-const KHOAM = 'vleague-am', CACHE = 'vleague-82f73dfc', TEP = ['./', './01d7baf363.bin', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const KHOAM = 'vleague-am', CACHE = 'vleague-2f0141e8', TEP = ['./', './99611d5c8a.bin', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then(async (c) => { for (const f of TEP) { const co = f.endsWith('.bin') && await caches.match(new URL(f, location.href).href); const r = co || await fetch(new Request(f, { cache: f === './' ? 'reload' : 'default' })); if (!r.ok) throw new Error(f); await c.put(f, r); } }).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('vleague-') && k !== CACHE && k !== KHOAM).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 // Tiếng thật trong am/, giữ lại qua các bản cập nhật; danh sách co.json hỏi mạng trước (giống sw.js của phiên game).
